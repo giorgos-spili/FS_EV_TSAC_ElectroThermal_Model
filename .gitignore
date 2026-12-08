@@ -1,0 +1,9 @@
+# MATLAB & Simulink temporary files
+*.slxc
+*.autosave
+*.asv
+slprj/
+codegen/
+
+# Reference PDFs
+*.pdf
