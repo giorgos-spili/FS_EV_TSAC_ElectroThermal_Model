@@ -52,4 +52,4 @@ The closed-loop Simulink model (`FS_TSAC_MODEL.slx`) consists of four coupled su
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/giorgos-spili/FS_EV_TSAC_ElectroThermal_Model.git
+   git clone [https://github.com/giorgos-spili/FS_EV_TSAC_ElectroThermal_Model.git](https://github.com/giorgos-spili/FS_EV_TSAC_ElectroThermal_Model.git)
