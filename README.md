@@ -31,7 +31,7 @@ The closed-loop Simulink model (`FS_TSAC_MODEL.slx`) consists of four coupled su
    * Models instantaneous ohmic voltage drop via a **2D Lookup Table `R0(SOC, T_cell)`** capturing resistance rise at low SOC and cold start conditions, combined with polarization dynamics ($R_1 = 0.8\text{ m}\Omega$, $C_1 = 2500\text{ F}$).
    * Non-linear Open-Circuit Voltage ($OCV$) mapped via a 12-point 1D Lookup Table against State of Charge ($SOC$).
 3. **`Thermal_Cooling` (Lumped-Parameter Thermal Model)**:
-   * Computes Joule heat generation ($Q_{\text{gen}} = I_{\text{cell}}^2 R_0 + V_{C1}^2 / R_1$) and convective heat rejection ($Q_{\text{cool}} = hA (T_{\text{cell}} - T_{\text{amb}})$) to maintain cell temperature below the **60°C FS rule limit**.
+   * Computes Joule heat generation ($Q_{\text{gen}} = I_{\text{cell}}^2 R_0 + V_{C1}^2 / R_1$) and convective heat rejection ($`Q_{\text{cool}} = hA (T_{\text{cell}} - T_{\text{amb}})`$) to maintain cell temperature below the **60°C FS rule limit**.
 4. **`AMS_Safety_Precharge`**:
    * Implements closed-loop **Voltage & Thermal Power Derating**, smoothly scaling down allowable inverter power (`P_allowed_W`) when $V_{\text{pack}} < 460\text{ V}$ or $T_{\text{cell}} > 52^\circ\text{C}$ to prevent hard cut-offs during endurance runs.
    * Models the Inverter DC-Link precharge circuit ($R_{\text{precharge}} = 150\ \Omega$, $C_{\text{inverter}} = 500\ \mu\text{F}$, $\tau = 75\text{ ms}$) and discharge circuit ($R_{\text{discharge}} = 2\text{ k}\Omega$) per **EV 5.7.2**, alongside hard fault trip logic (OV, UV, OC, OT).
